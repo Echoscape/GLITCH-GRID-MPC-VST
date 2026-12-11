@@ -116,6 +116,13 @@ build/claphost build/glitch-grid.clap                  # Linux/macOS: CLAP self-
 drawn by `art/art.py` from the skin's own backgrounds (`rsvg-convert` renders the SVGs). `art/pages.py` renders the
 page previews.
 
+## Support ECHOSCAPE
+
+If you enjoy this, you can support ECHOSCAPE and find more music and plugins here:
+
+- **Bandcamp:** [thumper1.bandcamp.com](https://thumper1.bandcamp.com/)
+- **Ko-fi:** [ko-fi.com/jamiestarrmusic](https://ko-fi.com/jamiestarrmusic)
+
 ## License
 
 MIT, © 2026 ECHOSCAPE. See [LICENSE](LICENSE).
