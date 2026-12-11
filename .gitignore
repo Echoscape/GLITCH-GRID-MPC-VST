@@ -1,0 +1,5 @@
+build/
+dist/
+# third-party Effectrix presets: personal use only, never commit
+Content/Effectrix Presets/*.sbe
+Content/Effectrix Presets/*.scs

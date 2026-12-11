@@ -1,0 +1,963 @@
+{
+ "kit": {
+  "theme": "violet",
+  "accent": "ff3ee8ff"
+ },
+ "qlinkGroups": "rows",
+ "pages": [
+  {
+   "name": "MAIN",
+   "background": "bg_main.png",
+   "controls": [
+    {
+     "param": "Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Mix Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Pattern",
+     "widget": "knob"
+    },
+    {
+     "param": "Grid Set",
+     "widget": "knob"
+    },
+    {
+     "param": "Resolution",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Loop Len",
+     "widget": "knob"
+    },
+    {
+     "param": "Swing",
+     "widget": "knob"
+    },
+    {
+     "param": "Chaos",
+     "widget": "knob"
+    },
+    {
+     "param": "Clock",
+     "widget": "switch"
+    },
+    {
+     "param": "Gain",
+     "widget": "knob"
+    },
+    {
+     "param": "Master",
+     "widget": "knob"
+    }
+   ]
+  },
+  {
+   "name": "LANES",
+   "background": "bg_lanes.png",
+   "controls": [
+    {
+     "param": "LpA On",
+     "widget": "switch"
+    },
+    {
+     "param": "LpB On",
+     "widget": "switch"
+    },
+    {
+     "param": "Grn On",
+     "widget": "switch"
+    },
+    {
+     "param": "Rng On",
+     "widget": "switch"
+    },
+    {
+     "param": "Vnl On",
+     "widget": "switch"
+    },
+    {
+     "param": "Spc On",
+     "widget": "switch"
+    },
+    {
+     "param": "Ton On",
+     "widget": "switch"
+    },
+    {
+     "param": "Crs On",
+     "widget": "switch"
+    },
+    {
+     "param": "Flt On",
+     "widget": "switch"
+    },
+    {
+     "param": "Phs On",
+     "widget": "switch"
+    },
+    {
+     "param": "Mod On",
+     "widget": "switch"
+    },
+    {
+     "param": "Dly On",
+     "widget": "switch"
+    },
+    {
+     "param": "Rev On",
+     "widget": "switch"
+    },
+    {
+     "param": "Lvl On",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "LPA",
+   "background": "bg_lane1.png",
+   "controls": [
+    {
+     "param": "LpA On",
+     "widget": "switch"
+    },
+    {
+     "param": "LpA Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "LpA Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA P1",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA P2",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA P3",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA P4",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "LpA Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA Block",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "LpA Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "LPB",
+   "background": "bg_lane2.png",
+   "controls": [
+    {
+     "param": "LpB On",
+     "widget": "switch"
+    },
+    {
+     "param": "LpB Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "LpB Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB P1",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB P2",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB P3",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB P4",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "LpB Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB Block",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "LpB Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "GRN",
+   "background": "bg_lane3.png",
+   "controls": [
+    {
+     "param": "Grn On",
+     "widget": "switch"
+    },
+    {
+     "param": "Grn Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Grn Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Grn Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Grn Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "RNG",
+   "background": "bg_lane4.png",
+   "controls": [
+    {
+     "param": "Rng On",
+     "widget": "switch"
+    },
+    {
+     "param": "Rng Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Rng Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Rng Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Rng Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "VNL",
+   "background": "bg_lane5.png",
+   "controls": [
+    {
+     "param": "Vnl On",
+     "widget": "switch"
+    },
+    {
+     "param": "Vnl Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Vnl Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Vnl Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Vnl Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "SPC",
+   "background": "bg_lane6.png",
+   "controls": [
+    {
+     "param": "Spc On",
+     "widget": "switch"
+    },
+    {
+     "param": "Spc Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Spc Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Spc Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Spc Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "TON",
+   "background": "bg_lane7.png",
+   "controls": [
+    {
+     "param": "Ton On",
+     "widget": "switch"
+    },
+    {
+     "param": "Ton Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Ton Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Ton Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Ton Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "CRS",
+   "background": "bg_lane8.png",
+   "controls": [
+    {
+     "param": "Crs On",
+     "widget": "switch"
+    },
+    {
+     "param": "Crs Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Crs Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Crs Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Crs Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "FLT",
+   "background": "bg_lane9.png",
+   "controls": [
+    {
+     "param": "Flt On",
+     "widget": "switch"
+    },
+    {
+     "param": "Flt Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Flt Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Flt Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Flt Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "PHS",
+   "background": "bg_lane10.png",
+   "controls": [
+    {
+     "param": "Phs On",
+     "widget": "switch"
+    },
+    {
+     "param": "Phs Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Phs Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Phs Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Phs Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "MOD",
+   "background": "bg_lane11.png",
+   "controls": [
+    {
+     "param": "Mod On",
+     "widget": "switch"
+    },
+    {
+     "param": "Mod Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Mod Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Mod Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Mod Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "DLY",
+   "background": "bg_lane12.png",
+   "controls": [
+    {
+     "param": "Dly On",
+     "widget": "switch"
+    },
+    {
+     "param": "Dly Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Dly Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Dly Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Dly Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "REV",
+   "background": "bg_lane13.png",
+   "controls": [
+    {
+     "param": "Rev On",
+     "widget": "switch"
+    },
+    {
+     "param": "Rev Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Rev Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Rev Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Rev Retrig",
+     "widget": "switch"
+    }
+   ]
+  },
+  {
+   "name": "LVL",
+   "background": "bg_lane14.png",
+   "controls": [
+    {
+     "param": "Lvl On",
+     "widget": "switch"
+    },
+    {
+     "param": "Lvl Mix",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Lvl Chance",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl P1",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl P2",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl P3",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl P4",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl Src",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Lvl Hits",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl Block",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl Rotate",
+     "widget": "knob"
+    },
+    {
+     "param": "Lvl Retrig",
+     "widget": "switch"
+    }
+   ]
+  }
+ ]
+}
