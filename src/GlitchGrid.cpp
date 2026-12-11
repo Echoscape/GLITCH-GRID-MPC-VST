@@ -23,7 +23,12 @@
 #include "kizuna_fx.h"
 #include "effectrix_import.h"
 
-#if !defined(_WIN32)
+#if defined(_WIN32)
+  #ifndef WIN32_LEAN_AND_MEAN
+    #define WIN32_LEAN_AND_MEAN
+  #endif
+  #include <windows.h>
+#else
   #include <dirent.h>
 #endif
 #include <algorithm>
@@ -521,18 +526,25 @@ private:
 
     void importPresets()
     {
-#if !defined(_WIN32)
         const std::string dir = mpc::contentPath("Effectrix Presets");
-        DIR* dp = opendir(dir.c_str());
-        if (!dp) return;
         std::vector<std::string> sbe, scs;
-        while (dirent* de = readdir(dp))
+        auto consider = [&](const std::string& f)
         {
-            std::string f = de->d_name;
             if (f.size() > 4 && lower(f.substr(f.size() - 4)) == ".sbe") sbe.push_back(f);
             if (f.size() > 4 && lower(f.substr(f.size() - 4)) == ".scs") scs.push_back(f);
-        }
+        };
+#if defined(_WIN32)
+        WIN32_FIND_DATAA fd;
+        HANDLE fh = FindFirstFileA((dir + "/*").c_str(), &fd);
+        if (fh == INVALID_HANDLE_VALUE) return;
+        do { if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) consider(fd.cFileName); } while (FindNextFileA(fh, &fd));
+        FindClose(fh);
+#else
+        DIR* dp = opendir(dir.c_str());
+        if (!dp) return;
+        while (dirent* de = readdir(dp)) consider(de->d_name);
         closedir(dp);
+#endif
         std::sort(sbe.begin(), sbe.end()); std::sort(scs.begin(), scs.end());
 
         // Crush presets first, so .sbe presets can pick them up by name
@@ -582,7 +594,6 @@ private:
             }
         }
         if (added) mpc::log("Glitch Grid: imported %d Effectrix presets", added);
-#endif
     }
 
     std::vector<kz::Slot> slots_;

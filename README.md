@@ -2,7 +2,8 @@
 
 ![Glitch Grid](docs/screenshots/glitch-grid.png)
 
-A step-sequenced multi-effect for the Akai MPC Live 3 and other MPC standalone units (MPC OS 3.10.1+). Fourteen
+A step-sequenced multi-effect for the Akai MPC Live 3 and other MPC standalone units (MPC OS 3.10.1+), with
+desktop ports for **Windows (VST2 + CLAP)** and **Linux (CLAP)**. Fourteen
 effect lanes run in series; paint blocks of steps on each lane's 32-step row and the effect fires for that block,
 locked to the MPC transport. Modelled on the workflow of Sugar Bytes Effectrix 2. Original DSP and code; no Sugar
 Bytes code or assets.
@@ -73,10 +74,41 @@ python tools/build.py "plugins/Glitch Grid"
 It also runs on the **MPC Sample** as Knob FX (firmware 1.4.0 or later: MIDI Config → Dev Enhancements (Beta) →
 Custom Plug-In Support), installed through the microSD card in SD Card Access mode.
 
+## Desktop: Windows VST2 / CLAP and Linux CLAP
+
+Ready-made downloads are in [`releases/`](releases):
+
+| File | For | Install |
+|---|---|---|
+| `Glitch Grid 1.0.0 - Windows VST2 + CLAP (x64).zip` | Windows 10/11, 64-bit | `Glitch Grid` folder into your VST2 folder (e.g. `C:\Program Files\VSTPlugins`) and/or `C:\Program Files\Common Files\CLAP` |
+| `Glitch Grid 1.0.0 - Linux CLAP (x86_64).zip` | Linux x86_64, glibc 2.38+ | `Glitch Grid` folder into `~/.clap` |
+
+Same DSP as the MPC version. On desktop there is no neon skin: the DAW shows its generic parameter editor. The
+factory programs (and any Effectrix presets in `Content/Effectrix Presets` beside the plugin file) are in the DAW's
+preset list on VST2 and in the **Program** parameter on CLAP. Keep the `Content` folder next to the plugin file.
+
+**How the port works:** `desktop/clap/mpc_clap.cpp` is a small, generic CLAP adapter for MPC Plugin SDK plugins. It
+plays the host's part for the SDK's VST2-style plugin: audio, parameters (plain units, sample-accurate block
+splitting), the CLAP transport as tempo/position/play state, state save/load and latency. The Windows VST2 build is
+the MPC source compiled as a DLL. `desktop/third_party/mpc-sdk-framework` holds the SDK headers (MIT) so the desktop
+build needs nothing else; CMake fetches the CLAP headers (MIT, free-audio/clap 1.2.11).
+
+**Build from source:**
+```
+cmake -S desktop -B build -DCMAKE_BUILD_TYPE=Release   # Windows (Visual Studio): add -A x64, build with --config Release
+cmake --build build                                    # -> glitch-grid.dll / .so (VST2) and glitch-grid.clap
+build/claphost build/glitch-grid.clap                  # Linux/macOS: CLAP self-test (31 checks)
+```
+
 ## Status
 
-Tested with the SDK host simulator (20/20 pass), an AddressSanitizer/UBSan render of every lane and program, and
-`validate.py`. The ARM binaries come from your build; not yet heard on hardware.
+- **MPC:** SDK host simulator 20/20, AddressSanitizer/UBSan render of every lane and program, `validate.py`. The ARM
+  binaries come from your build; not yet heard on hardware.
+- **Linux CLAP:** `desktop/test/claphost.cpp` 31/31 (descriptor, 194 parameters, program switch, transport-locked
+  render with block sizes 37 to 1024, parameter events and flush, state round trip into a second instance), clean
+  under AddressSanitizer/UBSan, Effectrix import from `Content/` beside the `.clap` (36 programs).
+- **Windows:** VST2 DLL and CLAP cross-compiled with llvm-mingw (clang 19), zero warnings, exports checked
+  (`VSTPluginMain`; `clap_entry`), statically linked (needs only the Windows 10/11 C runtime). Not yet run on Windows.
 
 ## Artwork
 
