@@ -5,8 +5,8 @@
 // Modelled on the workflow of Sugar Bytes Effectrix 2: 14 effect lanes in series (Looper A, Looper B, Grain,
 // Ring, Vinyl, Spectrum, Tonalizer, Crush, Filter, Phaser, Modulation, Delay, Reverb, Level), a 32-step grid
 // where blocks of steps switch each effect on, 12 patterns per preset, loop length, step resolution, swing,
-// chaos, and an importer for Effectrix 2 presets (.sbe) and Crush presets (.scs) dropped into
-// Content/Effectrix Presets/. Original code; no Sugar Bytes code or assets. DSP blocks come from kizuna_fx.h.
+// chaos, and an importer for Effectrix 2 presets (.sbe and 2.x .sbe2, category folders included) and Crush
+// presets (.scs) dropped into Content/Effectrix Presets/. Original code; no Sugar Bytes code or assets. DSP blocks come from kizuna_fx.h.
 //
 // Each lane's steps come from one of three sources:
 //   Grid   - the stored 12-pattern grid (factory or imported preset, saved with the project)
@@ -30,9 +30,11 @@
   #include <windows.h>
 #else
   #include <dirent.h>
+  #include <sys/stat.h>
 #endif
 #include <algorithm>
 #include <atomic>
+#include <functional>
 #include <cctype>
 
 namespace {
@@ -527,24 +529,48 @@ private:
     void importPresets()
     {
         const std::string dir = mpc::contentPath("Effectrix Presets");
-        std::vector<std::string> sbe, scs;
-        auto consider = [&](const std::string& f)
+        std::vector<std::string> sbe, scs;   // paths relative to dir; .sbe and .sbe2 both go in sbe
+        auto consider = [&](const std::string& rel)
         {
-            if (f.size() > 4 && lower(f.substr(f.size() - 4)) == ".sbe") sbe.push_back(f);
-            if (f.size() > 4 && lower(f.substr(f.size() - 4)) == ".scs") scs.push_back(f);
+            const std::string l = lower(rel);
+            auto ends = [&](const char* e) { const size_t n = std::strlen(e); return l.size() > n && l.compare(l.size() - n, n, e) == 0; };
+            if (ends(".sbe") || ends(".sbe2")) sbe.push_back(rel);
+            else if (ends(".scs")) scs.push_back(rel);
         };
+        // Effectrix 2 keeps its presets in category folders, so look two folders deep
+        std::function<void(const std::string&, int)> scan = [&](const std::string& rel, int depth)
+        {
+            const std::string full = rel.empty() ? dir : dir + "/" + rel;
 #if defined(_WIN32)
-        WIN32_FIND_DATAA fd;
-        HANDLE fh = FindFirstFileA((dir + "/*").c_str(), &fd);
-        if (fh == INVALID_HANDLE_VALUE) return;
-        do { if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) consider(fd.cFileName); } while (FindNextFileA(fh, &fd));
-        FindClose(fh);
+            WIN32_FIND_DATAA fd;
+            HANDLE fh = FindFirstFileA((full + "/*").c_str(), &fd);
+            if (fh == INVALID_HANDLE_VALUE) return;
+            do {
+                const std::string nm = fd.cFileName;
+                if (nm == "." || nm == "..") continue;
+                const std::string r = rel.empty() ? nm : rel + "/" + nm;
+                if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) { if (depth < 2) scan(r, depth + 1); }
+                else consider(r);
+            } while (FindNextFileA(fh, &fd));
+            FindClose(fh);
 #else
-        DIR* dp = opendir(dir.c_str());
-        if (!dp) return;
-        while (dirent* de = readdir(dp)) consider(de->d_name);
-        closedir(dp);
+            DIR* dp = opendir(full.c_str());
+            if (!dp) return;
+            std::vector<std::string> sub;
+            while (dirent* de = readdir(dp))
+            {
+                const std::string nm = de->d_name;
+                if (nm.empty() || nm[0] == '.') continue;
+                const std::string r = rel.empty() ? nm : rel + "/" + nm;
+                struct stat stt;
+                if (stat((dir + "/" + r).c_str(), &stt) == 0 && S_ISDIR(stt.st_mode)) { if (depth < 2) sub.push_back(r); }
+                else consider(r);
+            }
+            closedir(dp);
+            for (const auto& r : sub) scan(r, depth + 1);
 #endif
+        };
+        scan("", 0);
         std::sort(sbe.begin(), sbe.end()); std::sort(scs.begin(), scs.end());
 
         // Crush presets first, so .sbe presets can pick them up by name
@@ -553,23 +579,61 @@ private:
         {
             std::vector<uint8_t> bytes; efx::Scs c;
             if (!mpc::readFile(dir + "/" + f, bytes) || !efx::parseScs(bytes, c)) continue;
-            std::string nm = f.substr(0, f.size() - 4); std::replace(nm.begin(), nm.end(), '_', ' ');
+            std::string nm = f.substr(f.find_last_of('/') == std::string::npos ? 0 : f.find_last_of('/') + 1);
+            nm = nm.substr(0, nm.size() - 4); std::replace(nm.begin(), nm.end(), '_', ' ');
             crush.emplace_back(nm, c);
         }
         int added = 0;
         for (const auto& f : sbe)
         {
-            if ((int)sets_.size() >= kMaxSets - 1 || added >= 256) break;
+            if ((int)sets_.size() >= kMaxSets - 1 || added >= 540) break;
             std::vector<uint8_t> bytes; efx::Preset ep;
-            if (!mpc::readFile(dir + "/" + f, bytes) || !efx::parseSbe(bytes, ep)) continue;
+            if (!mpc::readFile(dir + "/" + f, bytes)) continue;
+            const bool v2 = lower(f).size() > 5 && lower(f).compare(f.size() - 5, 5, ".sbe2") == 0;
+            if (!(v2 ? efx::parseSbe2(bytes, ep) : efx::parseSbe(bytes, ep))) continue;
             GridSet g;
             std::string title = ep.title;
-            if (title.empty() || lower(title) == "default") { title = f.substr(0, f.size() - 4); std::replace(title.begin(), title.end(), '_', ' '); }
+            if (title.empty() || lower(title) == "default")
+            {
+                const size_t sl = f.find_last_of('/');
+                title = f.substr(sl == std::string::npos ? 0 : sl + 1);
+                title = title.substr(0, title.find_last_of('.'));
+                std::replace(title.begin(), title.end(), '_', ' ');
+            }
             g.name = title;
             std::memcpy(g.m, ep.mask, sizeof g.m); std::memcpy(g.st, ep.start, sizeof g.st);
+            int res = 0, loop = ep.loopLen;
+            if (v2)
+            {   // Effectrix 2 resolution: 0 = 1/2, 1 = 1/4, 2 = 1/8, 3 = 1/16, 4 = 1/32. Glitch Grid's slowest step
+                // is 1/8, so 1/4 and 1/2 patterns are written out at 1/8 with each step held for 2 or 4 steps.
+                int factor = 1;
+                switch (ep.res)
+                {
+                case 0: res = 2; factor = loop <= 8 ? 4 : loop <= 16 ? 2 : 1; break;
+                case 1: res = 2; factor = loop <= 16 ? 2 : 1; break;
+                case 2: res = 2; break;
+                case 4: res = 1; break;
+                default: res = 0; break;
+                }
+                if (factor > 1)
+                {
+                    for (int p = 0; p < kPatterns; ++p) for (int l = 0; l < kLanes; ++l)
+                    {
+                        uint32_t m = 0, st = 0;
+                        for (int s = 0; s * factor < kSteps; ++s)
+                        {
+                            if (g.m[p][l] >> s & 1) for (int k = 0; k < factor; ++k) m |= 1u << (s * factor + k);
+                            if (g.st[p][l] >> s & 1) st |= 1u << (s * factor);
+                        }
+                        g.m[p][l] = m; g.st[p][l] = st;
+                    }
+                    loop *= factor;
+                }
+            }
             sets_.push_back(g);
             std::vector<float> v = baseValues((int)sets_.size() - 1);
-            v[kLoopLen] = (float)mpc::clamp(ep.loopLen, 1, kSteps);
+            v[kLoopLen] = (float)mpc::clamp(loop, 1, kSteps);
+            if (v2) { v[kRes] = (float)res; v[kPattern] = (float)(ep.selPattern + 1); }
             for (int l = 0; l < kLanes; ++l)
             {
                 voice(v, l, ep.fxName[l]);

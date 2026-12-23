@@ -276,6 +276,9 @@ bool CLAP_ABI pInit(const clap_plugin_t* plugin)
     in->effect->user = in;
     in->p = static_cast<mpc::Plugin*>(in->effect->object);
     in->effect->dispatcher(in->effect, effOpen, 0, 0, nullptr, 0.0f);
+    // Start on program 0, as the MPC and VST2 hosts do when they open a plugin: some plugins keep their
+    // patterns or sounds in programs, and their bare parameter defaults are a blank (silent) starting point.
+    if (in->p->numPrograms() > 0) in->effect->dispatcher(in->effect, effSetProgram, 0, 0, nullptr, 0.0f);
     return true;
 }
 
@@ -601,13 +604,19 @@ const clap_plugin_t* CLAP_ABI fCreate(const clap_plugin_factory_t*, const clap_h
 }
 const clap_plugin_factory_t kFactory = { fCount, fDesc, fCreate };
 
-bool CLAP_ABI eInit(const char*) { return buildDescriptor(); }
-void CLAP_ABI eDeinit() {}
-const void* CLAP_ABI eFactory(const char* id)
+} // namespace
+
+// Entry functions. They are exported under their own names so that a wrapper (clap-wrapper's VST3) can link
+// this file statically and build its own clap_entry from them (see mpc_clap_entry.cpp); a plain CLAP build
+// defines clap_entry right here.
+bool CLAP_ABI mpc_clap_entry_init(const char*) { return buildDescriptor(); }
+void CLAP_ABI mpc_clap_entry_deinit() {}
+const void* CLAP_ABI mpc_clap_entry_get_factory(const char* id)
 {
     return !std::strcmp(id, CLAP_PLUGIN_FACTORY_ID) ? &kFactory : nullptr;
 }
 
-} // namespace
-
-extern "C" CLAP_EXPORT const clap_plugin_entry_t clap_entry = { CLAP_VERSION, eInit, eDeinit, eFactory };
+#ifndef MPC_CLAP_SEPARATE_ENTRY
+extern "C" CLAP_EXPORT const clap_plugin_entry_t clap_entry = { CLAP_VERSION, mpc_clap_entry_init,
+                                                                mpc_clap_entry_deinit, mpc_clap_entry_get_factory };
+#endif

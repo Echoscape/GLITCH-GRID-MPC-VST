@@ -11,16 +11,16 @@ def render(bg, controls):
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for i in range(len(controls)):
         x, y = X[i % 4], Y[i // 4]
-        od.rounded_rectangle([x, y, x + 278, y + 107], 8, fill=(18, 14, 28, 225), outline=(255, 43, 214, 90))
+        pass
     img.alpha_composite(ov); d = ImageDraw.Draw(img)
     for i, (name, val, kind, pos) in enumerate(controls):
         x, y = X[i % 4], Y[i // 4]
         if kind == 'switch':
             d.text((x + 14, y + 14), name, font=F(20), fill=(255, 255, 255))
-            img.alpha_composite(ton if pos else toff, (x + 14, y + 52)); d.text((x + 90, y + 58), val, font=F(18, False), fill=(183, 156, 255))
+            img.alpha_composite(ton if pos else toff, (x + 14, y + 52)); d.text((x + 90, y + 58), val, font=F(18, False), fill=(150, 236, 255))
         else:
             img.alpha_composite(frame(kb if kind == 'bi' else knob, int(pos * 126)), (x + 8, y + 8))
-            d.text((x + 108, y + 28), name, font=F(20), fill=(255, 255, 255)); d.text((x + 108, y + 58), val, font=F(19, False), fill=(183, 156, 255))
+            d.text((x + 108, y + 28), name, font=F(20), fill=(255, 255, 255)); d.text((x + 108, y + 58), val, font=F(19, False), fill=(150, 236, 255))
     return img.convert('RGB')
 main = [('Mix','100%','knob',1),('Mix Mode','Linear','knob',0),('Pattern','3','knob',2/11),('Grid Set','Holy','knob',.03),
         ('Resolution','1/16','knob',0),('Loop Len','32','knob',1),('Swing','18%','knob',.18),('Chaos','10%','knob',.1),

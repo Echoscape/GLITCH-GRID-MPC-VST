@@ -1,7 +1,7 @@
 {
   "name": "Glitch Grid",
   "manufacturer": "ECHOSCAPE",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "EJRX",
@@ -41,6 +41,6 @@
   "file64": "VST/glitch-grid-arm64.so",
   "description": "14-lane step-sequenced multi-effect: paint blocks of steps to fire Looper, Grain, Ring, Vinyl, Spectrum, Tonalizer, Crush, Filter, Phaser, Modulation, Delay, Reverb and Level. 12 patterns, Euclid lanes, swing, chaos, Effectrix 2 preset import. Neon glitch skin.",
   "author": "ECHOSCAPE",
-  "url": "https://github.com/Echoscape/GLITCH-GRID-MPC-VST",
+  "url": "",
   "license": "MIT"
 }
