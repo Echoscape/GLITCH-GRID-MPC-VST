@@ -3,7 +3,7 @@ MPC-touch GUI asset sheets, branded with the user's cyan/pink Glitch Grid logo.
 
 python3 make_skin2.py <logo.jpg> <out dir>
 Writes bg_main, bg_lanes, bg_lane1..14 (1280x628), knob_uni / knob_bi (90x90 x 127 frames),
-toggle_on/off (64x32), seg2_on/off (122x40)."""
+toggle_on/off (64x32), seg2_on/off (120x56, SDK 1.2 segment size)."""
 import math, os, random, sys
 import cairocffi as cairo
 import numpy as np
@@ -309,8 +309,8 @@ def toggle(on):
 
 
 def seg(on):
-    s, c = surface(122, 40)
-    rrect(c, 2, 4, 118, 32, 6)
+    s, c = surface(120, 56)
+    rrect(c, 2, 4, 116, 48, 8)
     if on: c.set_source_rgba(*PINK, 0.85); c.fill_preserve()
     c.set_source_rgba(*WHITE, 0.95 if on else 0.55); c.set_line_width(2); c.stroke()
     s.flush(); return split(to_pil(s), dx=1, keep=1.0)

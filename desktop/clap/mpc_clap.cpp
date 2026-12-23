@@ -143,7 +143,8 @@ VstIntPtr hostCallback(AEffect* e, VstInt32 op, VstInt32 index, VstIntPtr value,
             if (in && in->hostLatency && in->active) in->hostLatency->changed(in->host);
             return 1;
         case audioMasterUpdateDisplay:
-            if (in && in->hostParams) in->hostParams->rescan(in->host, CLAP_PARAM_RESCAN_VALUES | CLAP_PARAM_RESCAN_TEXT);
+            // may come from the audio thread (e.g. a pattern change re-filling grid cells): rescan on the main thread
+            if (in && in->host) { in->rescanPending.store(true); in->host->request_callback(in->host); }
             return 1;
         default: return 0;   // automate/begin/end edit: there is no plugin GUI, so nothing to report
     }

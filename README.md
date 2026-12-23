@@ -62,15 +62,27 @@ The 1.1.0 skin is white line art on black with a cyan/pink colour split, built a
 (`art/logo_cube.jpg`). `art/make_skin2.py logo_cube.jpg out` draws the backgrounds, knob filmstrips and switches;
 `art/preview2.py` renders the page previews.
 
-16 pages on 3 function keys: MAIN + LANES on key 1; lanes 1–7 on key 2; lanes 8–14 on key 3 (sub-tabs).
+20 pages on 4 function keys: MAIN + LANES on key 1; **GRID** on key 2; lanes 1–7 on key 3; lanes 8–14 on key 4
+(sub-tabs).
 
-**Browser tile:** `skins/browser_images/soundsmode.png` (270×110) becomes `Plugin Skins/browser_images/soundsmode.png`,
-the artwork MPC shows in its Sounds browser. Tapping the tile lists the presets in the plugin folder's `Presets/`, so
-`Presets/0000-Default.xpl` (the plugin's default state) ships with it.
+**Step grid (1.2.0):** the GRID key holds an Effectrix-style block grid in four sub-tabs: lanes 1–7 and 8–14, each
+as steps 1–16 and 17–32 (48 × 56 px cells, big enough to tap). Tap a step to switch it, tap a lane name to bypass the
+lane; Pattern, Loop Len, Resolution and Swing sit under the grid on the Q-Links. The grid shows and edits the
+selected pattern: change Pattern and it fills with that pattern. Each cell is a parameter of its own (448, appended
+after the others, not automatable), which is how the MPC's touch screen can show and edit them;
+`art/make_grid.py` draws the grid pictures and adds the pages to the generated skin.
+
+| Grid: lanes 1–7, steps 1–16 | Grid: lanes 8–14, steps 17–32 |
+|---|---|
+| ![Grid 1](docs/screenshots/pages/page-grid-1.png) | ![Grid 4](docs/screenshots/pages/page-grid-4.png) |
+
+**Browser tile:** the MPC shows Sounds-browser tiles for instruments only, so 1.2.0 no longer ships
+`browser_images/`; the 270×110 tile stays in `art/tile.png` for catalogs. `Presets/0000-Default.xpl` (the plugin's default state)
+ships in the plugin folder's `Presets/`.
 
 ## Build and install
 
-Build with the [MPC Plugin SDK](https://github.com/Echoscape/mpc-plugin-builder-sdk): put this folder in the SDK's
+Build with the [MPC Plugin SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk) 1.2: put this folder in the SDK's
 `plugins/` as `plugins/Glitch Grid`, then
 
 ```
@@ -90,10 +102,10 @@ Downloads are on the [Releases page](https://github.com/Echoscape/glitch-grid-mp
 
 | File | For | Install |
 |---|---|---|
-| `Glitch Grid 1.1.0 - MPC Gen1 (32-bit).zip` | MPC X, Live, Live II, One, Key 61/37, Force | `ECHOSCAPE - VST - Glitch Grid` folder into `VST2 Plugins` on the MPC's drive |
-| `Glitch Grid 1.1.0 - MPC Gen2 (64-bit).zip` | MPC Live III, XL, MPC Sample | as above (MPC Sample: microSD card, SD Card Access mode) |
-| `Glitch Grid 1.1.0 - Windows VST3 (x64).zip` | Windows 10/11, 64-bit | `Glitch Grid.vst3` into `C:\Program Files\Common Files\VST3` |
-| `Glitch Grid 1.1.0 - Windows CLAP (x64).zip` | Windows 10/11, 64-bit | `Glitch Grid.clap` into `C:\Program Files\Common Files\CLAP` |
+| `Glitch Grid 1.2.0 - MPC Gen1 (32-bit).zip` | MPC X, Live, Live II, One, Key 61/37, Force | `ECHOSCAPE - VST - Glitch Grid` folder into `VST2 Plugins` on the MPC's drive |
+| `Glitch Grid 1.2.0 - MPC Gen2 (64-bit).zip` | MPC Live III, XL, MPC Sample | as above (MPC Sample: microSD card, SD Card Access mode) |
+| `Glitch Grid 1.2.0 - Windows VST3 (x64).zip` | Windows 10/11, 64-bit | `Glitch Grid.vst3` into `C:\Program Files\Common Files\VST3` |
+| `Glitch Grid 1.2.0 - Windows CLAP (x64).zip` | Windows 10/11, 64-bit | `Glitch Grid.clap` into `C:\Program Files\Common Files\CLAP` |
 
 The 1.0.0 Windows VST2 + CLAP and Linux CLAP zips stay in [`releases/`](releases) for older setups.
 

@@ -7,7 +7,7 @@
 # Windows from Linux: add -DCMAKE_TOOLCHAIN_FILE=desktop/clap-first/mingw.cmake -DLLVM_MINGW=<llvm-mingw dir>
 # (MinGW names the VST3 "libGlitch Grid.vst3"; rename it to "Glitch Grid.vst3").
 cmake_minimum_required(VERSION 3.21)
-project(mpc_desktop VERSION 1.1.0 LANGUAGES C CXX)
+project(mpc_desktop VERSION 1.2.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)

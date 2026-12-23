@@ -42,7 +42,10 @@ namespace {
 enum Global { kMaster, kMix, kMixMode, kPattern, kRes, kLoopLen, kSwing, kChaos, kGridSet, kClock, kGain, kNumGlobal };
 enum LaneP { lOn, lMix, lMode, lP1, lP2, lP3, lP4, lSrc, lHits, lBlock, lRotate, lChance, lRetrig, kLaneParams };
 constexpr int kLanes = efx::kLanes, kPatterns = efx::kPatterns, kSteps = 32;
-constexpr int kNumParams = kNumGlobal + kLanes * kLaneParams;
+constexpr int kNumParams = kNumGlobal + kLanes * kLaneParams;   // parameters a program sets
+// Step cells for the touch-screen grid, appended after every other parameter: cell (lane l, step s) is
+// parameter kCellBase + l * 32 + s. They show and edit the pattern selected by the Pattern parameter.
+constexpr int kCellBase = kNumParams, kNumCells = kLanes * 32;
 constexpr int kMaxSets = 600;
 inline int lp(int lane, int p) { return kNumGlobal + lane * kLaneParams + p; }
 
@@ -98,7 +101,7 @@ public:
         i.name = "Glitch Grid";
         i.vendor = "ECHOSCAPE";
         i.uniqueId = MPC_FOURCC('E', 'J', 'R', 'X');
-        i.version = 1000;
+        i.version = 1200;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -135,11 +138,21 @@ public:
             addParam(floatParam((id + "chance").c_str(), (t + " Chance").c_str(), 0.f, 100.f, 100.f, "%", 0));
             addParam(choiceParam((id + "retrig").c_str(), (t + " Retrig").c_str(), {"Block", "Step"}, 0));
         }
-        if (numParams() != kNumParams) mpc::log("Glitch Grid: parameter count mismatch (%d)", numParams());
+        for (int l = 0; l < kLanes; ++l)
+            for (int st = 0; st < kSteps; ++st)
+            {
+                const std::string id = "cell_" + lower(kLaneDefs[l].tag) + "_" + std::to_string(st + 1);
+                const std::string nm = std::string(kLaneDefs[l].tag) + " Step " + std::to_string(st + 1);
+                mpc::Param cp = mpc::boolParam(id.c_str(), nm.c_str(), false);
+                cp.automatable = false;
+                addParam(cp);
+            }
+        if (numParams() != kNumParams + kNumCells) mpc::log("Glitch Grid: parameter count mismatch (%d)", numParams());
         for (int p = 0; p < kPatterns; ++p) for (int l = 0; l < kLanes; ++l) { gm_[p][l].store(0); gs_[p][l].store(0); }
         addFactoryPrograms();
         importPresets();
         applySet(0);
+        syncCells(false);
         slots_.resize(kLanes);
     }
 
@@ -165,11 +178,48 @@ public:
             lane_[l] = LaneRun();
         }
         lastStep_ = -1; freeBeat_ = 0; lim_ = 1.f;
+        syncCells(true);
     }
 
     void parameterChanged(int index, float plain) override
     {
-        if (index == kGridSet) applySet((int)std::lround(plain));
+        if (index == kGridSet) { applySet((int)std::lround(plain)); syncCells(true); }
+        else if (index == kPattern) syncCells(true);
+        else if (index >= kCellBase && index < kCellBase + kNumCells && !syncing_)
+        {   // a tap on the grid: switch one step of the selected pattern, keeping block starts consistent
+            const int c = index - kCellBase, l = c / kSteps, st = c % kSteps;
+            const int pat = editPattern();
+            const uint32_t bit = 1u << st;
+            const uint32_t m = plain >= .5f ? (gm_[pat][l].fetch_or(bit) | bit) : (gm_[pat][l].fetch_and(~bit) & ~bit);
+            gs_[pat][l].store(((gs_[pat][l].load() & m) | (m & ~(m << 1))) & m);
+        }
+    }
+
+    int editPattern() const { return mpc::clamp((int)std::lround(get(kPattern)), 1, kPatterns) - 1; }
+
+    // Write the selected pattern into the grid cells. With notify, tell the host about the cells that changed so
+    // the touch screen redraws them.
+    void syncCells(bool notify)
+    {
+        const int pat = editPattern();
+        bool any = false;
+        syncing_ = true;
+        for (int l = 0; l < kLanes; ++l)
+        {
+            const uint32_t m = gm_[pat][l].load();
+            for (int st = 0; st < kSteps; ++st)
+            {
+                const int idx = kCellBase + l * kSteps + st;
+                const bool on = (m >> st & 1u) != 0;
+                if ((getNormalised(idx) >= .5f) == on) continue;
+                const float v = on ? 1.f : 0.f;
+                setNormalised(idx, v);
+                if (notify) notifyHostParameterChanged(idx);
+                any = true;
+            }
+        }
+        syncing_ = false;
+        if (any && notify) requestDisplayUpdate();
     }
 
     bool formatValue(int index, float plain, std::string& out) override
@@ -182,7 +232,7 @@ public:
             if (out.size() > 14) out.resize(14);
             return true;
         }
-        if (index < kNumGlobal) return false;
+        if (index < kNumGlobal || index >= kCellBase) return false;
         const int l = (index - kNumGlobal) / kLaneParams, p = (index - kNumGlobal) % kLaneParams;
         const kz::FxDef& d = kz::kFx[kLaneDefs[l].type];
         if (p >= lP1 && p <= lP4) { kz::formatCtrl(d.p[p - lP1], plain, buf, sizeof buf); out = buf; return true; }
@@ -666,6 +716,7 @@ private:
     std::atomic<uint32_t> gm_[kPatterns][kLanes], gs_[kPatterns][kLanes];
     uint32_t stM_[kPatterns][kLanes] = {}, stS_[kPatterns][kLanes] = {};
     std::atomic<bool> staged_{false};
+    bool syncing_ = false;
     kz::Rng rng_;
     int lastStep_ = -1;
     double freeBeat_ = 0;
